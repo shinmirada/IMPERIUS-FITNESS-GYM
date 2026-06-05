@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { AlertCircle, CheckCircle2, Loader2, KeyRound, Mail } from "lucide-react"
-import { UserStorage } from "@/lib/almacenamiento-usuarios"
+import { authApi } from "@/lib/api-client"
 
 interface RecuperacionContrasenaDialogProps {
   open: boolean
@@ -34,95 +34,52 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
     onOpenChange(false)
   }
 
-  // Paso 1: Enviar código usando PHP - PARA CUALQUIER EMAIL
-const handleEnviarCodigo = async (e: React.FormEvent) => {
-  e.preventDefault()
-  setError("")
-  setIsLoading(true)
+  // Paso 1: Enviar código usando Spring Boot
+  const handleEnviarCodigo = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError("")
+    setIsLoading(true)
 
-  try {
-    // ✅ ELIMINAR esta validación para permitir cualquier email
-    // const usuario = UserStorage.getUserByEmail(email)
-    // if (!usuario) {
-    //   throw new Error("No existe una cuenta con este email")
-    // }
+    try {
+      // ✅ ENVIAR CÓDIGO MEDIANTE SPRING BOOT (authApi)
+      await authApi.forgotPassword(email)
+      setPaso("enviado")
+    } catch (err: any) {
+      setError(err.message || "Error al enviar código")
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
-    // ✅ ENVIAR CÓDIGO A CUALQUIER EMAIL (sin verificar existencia)
-    const response = await fetch("http://localhost/php/forgot-password.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ correo: email }),
-    })
+  // Paso 2: Verificar código y cambiar contraseña con Spring Boot
+  const handleCambiarContrasena = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError("")
 
-    const resultado = await response.json()
-
-    if (!resultado.success) {
-      throw new Error(resultado.message || "Error al enviar código")
+    if (nuevaContrasena !== confirmarContrasena) {
+      setError("Las contraseñas no coinciden")
+      return
     }
 
-    setPaso("enviado")
-  } catch (err) {
-    setError(err instanceof Error ? err.message : "Error al enviar código")
-  } finally {
-    setIsLoading(false)
-  }
-}
-
-  // Paso 2: Verificar código y cambiar contraseña
-const handleCambiarContrasena = async (e: React.FormEvent) => {
-  e.preventDefault()
-  setError("")
-
-  if (nuevaContrasena !== confirmarContrasena) {
-    setError("Las contraseñas no coinciden")
-    return
-  }
-
-  if (nuevaContrasena.length < 6) {
-    setError("La contraseña debe tener al menos 6 caracteres")
-    return
-  }
-
-  setIsLoading(true)
-
-  try {
-    // 1. VERIFICAR CÓDIGO con PHP
-    const verifyResponse = await fetch("http://localhost/php/verify-code.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ correo: email, codigo: codigoVerificacion }),
-    })
-
-    const verifyResult = await verifyResponse.json()
-
-    if (!verifyResult.success) {
-      throw new Error(verifyResult.message || "Código incorrecto")
+    if (nuevaContrasena.length < 6) {
+      setError("La contraseña debe tener al menos 6 caracteres")
+      return
     }
 
-    // 2. ACTUALIZAR CONTRASEÑA en PHP
-    const updateResponse = await fetch("http://localhost/php/update-password.php", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ correo: email, nueva: nuevaContrasena }),
-    })
+    setIsLoading(true)
 
-    const updateResult = await updateResponse.json()
+    try {
+      // ✅ VALIDAR Y CAMBIAR CONTRASEÑA EN UN SOLO PASO MEDIANTE SPRING BOOT (authApi)
+      await authApi.resetPassword(email, codigoVerificacion, nuevaContrasena)
 
-    if (!updateResult.success) {
-      throw new Error(updateResult.message || "Error al cambiar contraseña")
+      setPaso("cambiar")
+      setTimeout(() => handleClose(), 2000)
+    } catch (err: any) {
+      setError(err.message || "Código incorrecto o error en el proceso")
+    } finally {
+      setIsLoading(false)
     }
-
-    // 3. SINCRONIZAR con localStorage (opcional, para consistencia)
-    UserStorage.actualizarContrasenaDesdePHP(email, nuevaContrasena)
-
-    setPaso("cambiar")
-    setTimeout(() => handleClose(), 2000)
-  } catch (err) {
-    setError(err instanceof Error ? err.message : "Error en el proceso")
-  } finally {
-    setIsLoading(false)
   }
-}
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>

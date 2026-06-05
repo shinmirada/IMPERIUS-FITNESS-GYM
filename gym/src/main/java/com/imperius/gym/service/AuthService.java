@@ -29,6 +29,7 @@ public class AuthService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider jwtTokenProvider;
+    private final EmailService emailService;
 
     @Value("${security.jwt.refresh-token-expiration}")
     private long refreshTokenExpiration;
@@ -120,7 +121,7 @@ public class AuthService {
         userRepository.save(user);
     }
 
-    /* ─── RECOVER PASSWORD ───────────────────────────────── */
+    /* ─── RECOVER PASSWORD (LEGACY) ──────────────────────── */
     @Transactional
     public void recoverPassword(RecoverPasswordRequest req) {
         User user = userRepository.findByEmail(req.getEmail())
@@ -132,6 +133,44 @@ public class AuthService {
         }
 
         user.setPassword(passwordEncoder.encode(req.getNewPassword()));
+        userRepository.save(user);
+    }
+
+    /* ─── FORGOT PASSWORD (EMAIL CODE) ───────────────────── */
+    @Transactional
+    public void forgotPassword(ForgotPasswordRequest req) {
+        User user = userRepository.findByEmail(req.getEmail())
+                .orElseThrow(() -> new ResourceNotFoundException("No existe una cuenta con este email"));
+        
+        // Generar código aleatorio de 6 dígitos
+        String code = String.format("%06d", new java.util.Random().nextInt(999999));
+        
+        user.setResetPasswordCode(code);
+        user.setResetPasswordExpiresAt(LocalDateTime.now().plusMinutes(15)); // Expira en 15 minutos
+        userRepository.save(user);
+
+        // Enviar el correo
+        emailService.sendPasswordRecoveryEmail(user.getEmail(), code);
+    }
+
+    /* ─── RESET PASSWORD (VERIFY CODE) ───────────────────── */
+    @Transactional
+    public void resetPassword(ResetPasswordRequest req) {
+        User user = userRepository.findByEmail(req.getEmail())
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario no encontrado"));
+
+        // Verificamos el código
+        if (user.getResetPasswordCode() == null || !user.getResetPasswordCode().equals(req.getCode())) {
+            throw new BadCredentialsException("Código incorrecto");
+        }
+        
+        if (user.getResetPasswordExpiresAt() == null || user.getResetPasswordExpiresAt().isBefore(LocalDateTime.now())) {
+            throw new BadCredentialsException("El código ha expirado. Por favor, solicita uno nuevo.");
+        }
+
+        user.setPassword(passwordEncoder.encode(req.getNewPassword()));
+        user.setResetPasswordCode(null);
+        user.setResetPasswordExpiresAt(null);
         userRepository.save(user);
     }
 

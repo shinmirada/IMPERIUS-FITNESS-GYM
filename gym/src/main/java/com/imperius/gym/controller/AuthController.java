@@ -57,4 +57,16 @@ public class AuthController {
         authService.changePassword(principal.getUsername(), req);
         return ResponseEntity.ok(ApiResponse.ok("Contraseña cambiada exitosamente", null));
     }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<ApiResponse<Void>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest req) {
+        authService.forgotPassword(req);
+        return ResponseEntity.ok(ApiResponse.ok("Código de recuperación enviado", null));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(@Valid @RequestBody ResetPasswordRequest req) {
+        authService.resetPassword(req);
+        return ResponseEntity.ok(ApiResponse.ok("Contraseña restablecida exitosamente", null));
+    }
 }

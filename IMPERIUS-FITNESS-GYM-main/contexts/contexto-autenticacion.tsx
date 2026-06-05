@@ -1,7 +1,7 @@
 "use client"
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
-import { authApi, tokenStorage } from "@/lib/api-client"
+import { authApi, usersApi, tokenStorage } from "@/lib/api-client"
 
 interface User {
   id: string
@@ -38,12 +38,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [pendingAction, setPendingAction] = useState<(() => void) | null>(null)
 
-  // Cargar sesión al iniciar
+  // Cargar sesión al iniciar — validar token contra el servidor
   useEffect(() => {
-    const saved = localStorage.getItem("imperius_current_user")
-    if (saved && tokenStorage.getAccess()) {
-      setUser(JSON.parse(saved))
+    const validateSession = async () => {
+      const saved = localStorage.getItem("imperius_current_user")
+      const token = tokenStorage.getAccess()
+
+      if (!saved || !token) {
+        setUser(null)
+        return
+      }
+
+      try {
+        // Verificar que el token sigue siendo válido consultando al backend
+        const serverUser = await usersApi.getProfile()
+        const userSession: User = {
+          id: String(serverUser.id),
+          name: serverUser.name,
+          lastName: serverUser.lastName,
+          email: serverUser.email,
+          role: serverUser.role,
+        }
+        setUser(userSession)
+        localStorage.setItem("imperius_current_user", JSON.stringify(userSession))
+      } catch {
+        // Token inválido o expirado — limpiar sesión
+        setUser(null)
+        tokenStorage.clear()
+        localStorage.removeItem("imperius_current_user")
+      }
     }
+
+    validateSession()
 
     // Escuchar expiración de sesión (del api-client.ts)
     const onExpired = () => {

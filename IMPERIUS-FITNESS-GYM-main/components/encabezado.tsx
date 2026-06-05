@@ -9,6 +9,8 @@ import { Menu, X, User, LogOut, ChevronDown, Home } from "lucide-react"
 import Image from "next/image"
 import { CartDrawer } from "@/components/carrito-compras"
 import { WishlistDrawer } from "./lista-deseos"
+import { Notificaciones } from "./notificaciones"
+import { DialogoPerfil } from "./dialogo-perfil"
 import { useAuth } from "@/contexts/contexto-autenticacion"
 import { AuthDialog } from "@/components/dialogo-autenticacion"
 import {
@@ -192,10 +194,12 @@ export function Header() {
 
             {/* Botones de acción */}
             <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+              <Notificaciones />
               <WishlistDrawer />
               <CartDrawer />
               {isAuthenticated ? (
                 <div className="flex items-center gap-2">
+                  <DialogoPerfil />
                   <span className="text-white font-medium text-sm">
                     Hola, {user?.name}
                   </span>
@@ -306,9 +310,10 @@ export function Header() {
                 </button>
 
                 {isAuthenticated ? (
-                  <>
-                    <div className="text-white font-medium">
-                      Hola, {user?.name}
+                  <div className="flex flex-col gap-2 p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-white font-medium">Hola, {user?.name}</span>
+                      <DialogoPerfil />
                     </div>
                     <Button
                       variant="outline"
@@ -318,7 +323,7 @@ export function Header() {
                       <LogOut className="mr-2 h-4 w-4" />
                       Cerrar Sesión
                     </Button>
-                  </>
+                  </div>
                 ) : (
                   <div className="flex flex-col gap-2 mt-2">
                     <Button

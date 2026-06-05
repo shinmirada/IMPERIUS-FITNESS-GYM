@@ -33,8 +33,7 @@ interface CheckoutDialogProps {
   onSuccess?: () => void
 }
 
-// ENDPOINT PHP
-const ORDER_ENDPOINT = "http://localhost/php/send-order.php"
+import { purchasesApi } from "@/lib/api-client"
 
 // WhatsApp de la empresa (cámbialo al definitivo)
 const WHATSAPP_NUMBER = "573104924160" // sin "+" y en formato internacional
@@ -91,69 +90,40 @@ export function CheckoutDialog({
 
     setIsSending(true)
 
-    // ID de pedido simple (como el que mostramos en el correo)
+    // ID de pedido simple para el mensaje (el backend genera el ID real de la base de datos)
     const orderId = Math.random().toString(36).substr(2, 9).toUpperCase()
 
-    const payload = {
-      orderId,
-      customer: {
-        name: nombre || "Sin nombre",
-        phone: telefono || "Sin teléfono",
-        email: email || "Sin correo",
-      },
-      shipping: hasPhysicalProducts
-        ? {
-            address: direccion || "No especificada",
-            barrio: barrio || "No especificado",
-            city: ciudad || "No especificada",
-            details: detalles || "Sin detalles",
-          }
-        : {
-            address: "No aplica (sin productos físicos)",
-            barrio: "No aplica",
-            city: "No aplica",
-            details: detalles || "Sin detalles",
-          },
-      items: items.map((item) => ({
-        name: item.name,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-      summary: {
-        subtotal: calculatedTotal,
-        shipping,
-        total: finalTotal,
-      },
+    const purchaseData = {
       paymentMethod,
+      items: items.map((item) => ({
+        productId: item.id,
+        quantity: item.quantity,
+      })),
     }
 
     try {
-      const res = await fetch(ORDER_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      })
-
-      const data = await res.json().catch(() => null)
-
-      if (!res.ok || !data?.success) {
-        console.error("Error al enviar pedido:", data)
-        alert("Ocurrió un error al enviar el pedido. Inténtalo de nuevo.")
-        setIsSending(false)
-        return
-      }
+      // Usar la API de Spring Boot
+      await purchasesApi.create(purchaseData)
 
       // Si todo OK -> mostrar pantalla de confirmación
       setOrderComplete(true)
 
-      // Si eligió transferencia bancaria, abrir WhatsApp en otra pestaña
-      if (paymentMethod === "transferencia") {
-        const msg = encodeURIComponent(
-          `Hola, soy ${nombre || "un cliente"} y acabo de realizar un pedido #${orderId}. ` +
-            `Quisiera que me envíen los datos para la transferencia bancaria.`,
-        )
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank")
-      }
+      // Enviar mensaje por WhatsApp para transferencias o información de entrega
+      const detallesEnvio = hasPhysicalProducts
+        ? `\n\n*Envío:*\nDirección: ${direccion}\nBarrio: ${barrio}\nCiudad: ${ciudad}\nDetalles: ${detalles || "N/A"}`
+        : ""
+
+      const metodoTexto = paymentMethod === "transferencia" 
+        ? "Quisiera que me envíen los datos para la transferencia bancaria." 
+        : "El pago será Contra Entrega."
+
+      const msg = encodeURIComponent(
+        `Hola, soy ${nombre || "un cliente"} y acabo de realizar un pedido #${orderId} en su tienda. ` +
+        metodoTexto + detallesEnvio
+      )
+      
+      // Abrir WhatsApp en otra pestaña
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank")
 
       // Limpiar carrito si es compra normal (no externa)
       if (!externalItems) {
@@ -166,9 +136,9 @@ export function CheckoutDialog({
         onOpenChange(false)
         if (onSuccess) onSuccess()
       }, 2500)
-    } catch (error) {
+    } catch (error: any) {
       console.error(error)
-      alert("Ocurrió un error al enviar el pedido. Inténtalo de nuevo.")
+      alert(error.message || "Ocurrió un error al enviar el pedido. Asegúrate de haber iniciado sesión.")
     } finally {
       setIsSending(false)
     }
