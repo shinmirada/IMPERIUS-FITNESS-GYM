@@ -1,0 +1,64 @@
+services:
+
+  # ─── MySQL 8.0 ──────────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: imperius-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
+      MYSQL_DATABASE: ${DB_NAME:-imperius_gym}
+      MYSQL_USER: ${DB_USER:-imperius}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-imperius123}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost",
+             "-u", "${DB_USER:-imperius}", "-p${DB_PASSWORD:-imperius123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - gym-network
+
+  # ─── Spring Boot API ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./gym
+      dockerfile: Dockerfile
+    container_name: imperius-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-imperius_gym}
+      DB_USER: ${DB_USER:-imperius}
+      DB_PASSWORD: ${DB_PASSWORD:-imperius123}
+      JWT_SECRET: ${JWT_SECRET:-imperius-gym-super-secret-key-change-in-production-2024-x9z8y7}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    ports:
+      - "8080:8080"
+    networks:
+      - gym-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+# ─── Volúmenes ───────────────────────────────────────────────────────────────
+volumes:
+  mysql_data:
+    driver: local
+
+# ─── Red interna ─────────────────────────────────────────────────────────────
+networks:
+  gym-network:
+    driver: bridge
