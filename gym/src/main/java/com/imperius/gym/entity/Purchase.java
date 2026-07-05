@@ -24,7 +24,7 @@ public class Purchase {
     private BigDecimal total;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @Column(nullable = false, length = 30, columnDefinition = "varchar(30)")
     @Builder.Default
     private Status status = Status.COMPLETED;
 

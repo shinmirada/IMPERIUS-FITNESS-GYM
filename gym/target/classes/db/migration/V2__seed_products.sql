@@ -24,10 +24,3 @@ INSERT INTO products (id, name, category, subcategory, price, image, description
 ('product-20', 'Banda de Resistencia',       'Accesorios',  'accesorios-entrenamiento',   45000.00, '/placeholder-resistance-band.jpg',                      'Banda de resistencia para ejercicios funcionales',                                   '["Múltiples niveles","Material duradero","Portátil","Para todo el cuerpo"]',          0, 1)
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
--- Usuario administrador por defecto (password: Admin123!)
--- BCrypt hash generado con factor 10
-INSERT INTO users (name, last_name, document_type, document_number, email, password, role, created_at)
-VALUES ('Admin', 'Imperius', 'CC', '000000000', 'admin@imperius.com',
-        '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIWi',
-        'ADMIN', NOW())
-ON DUPLICATE KEY UPDATE role = 'ADMIN';
