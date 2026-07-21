@@ -22,5 +22,5 @@ INSERT INTO products (id, name, category, subcategory, price, image, description
 ('product-18', 'Leggings Deportivos Mujer',  'Ropa',        'ropa-mujer',                135000.00, '/placeholder-womens-leggings.jpg',                      'Leggings de alta compresión para entrenamiento',                                     '["Compresión media","Tela transpirable","Cintura alta","Diseño sculpting"]',          0, 1),
 ('product-19', 'Proteína Isolate',           'Suplementos', 'proteina-limpia',           195000.00, '/placeholder-protein-isolate.jpg',                      'Proteína aislada ultra pura con 90% de proteína',                                    '["90% de proteína","Bajo en carbohidratos","Sin lactosa","Sabor fresa"]',             0, 1),
 ('product-20', 'Banda de Resistencia',       'Accesorios',  'accesorios-entrenamiento',   45000.00, '/placeholder-resistance-band.jpg',                      'Banda de resistencia para ejercicios funcionales',                                   '["Múltiples niveles","Material duradero","Portátil","Para todo el cuerpo"]',          0, 1)
-ON DUPLICATE KEY UPDATE name = VALUES(name);
+ON CONFLICT (id) DO NOTHING;
 

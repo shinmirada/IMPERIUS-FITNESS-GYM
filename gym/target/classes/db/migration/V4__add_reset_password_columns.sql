@@ -3,4 +3,4 @@
 
 ALTER TABLE users 
 ADD COLUMN reset_password_code VARCHAR(6),
-ADD COLUMN reset_password_expires_at DATETIME;
+ADD COLUMN reset_password_expires_at TIMESTAMP;
