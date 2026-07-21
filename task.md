@@ -1,17 +1,12 @@
-# Tareas — Fase de Estabilización y Bugs (Post-T11)
-
-Esta lista aborda los bugs críticos (endpoints PHP remanentes) y funcionalidades faltantes detectadas en la auditoría final.
-
-## 🔴 Crítico (Bloquea el funcionamiento correcto)
-
-- [x] **T1** Migrar `dialogo-pago.tsx` para usar `purchasesApi.create()` de Spring Boot (eliminar `send-order.php`).
-- [x] **T2** Crear endpoints de Recuperación de Contraseña en el backend Spring Boot (`/api/auth/forgot-password`, `/api/auth/reset-password`).
-- [x] **T3** Migrar `dialogo-recuperacion-contrasena.tsx` para usar los nuevos endpoints de Spring Boot (eliminar PHP).
-- [x] **T8** Configurar envío real de correos (SMTP) para la recuperación de contraseñas de la manera más óptima y gratuita para el cliente (vía Gmail SMTP).
-
-## 🟡 Funcionalidades Incompletas
-
-- [x] **T4** Panel Admin: Añadir modales de "Crear" y "Editar" producto en `app/admin/productos/page.tsx`.
-- [x] **T5** Panel Admin: Crear endpoint backend `GET /api/admin/purchases` para consultar todas las ventas.
-- [x] **T6** Panel Admin: Conectar Dashboard y nueva página de Ventas al endpoint `GET /api/admin/purchases`.
-- [x] **T7** Autenticación: Añadir validación real del token al cargar la app usando `/api/users/me` en lugar de confiar ciegamente en `localStorage`.
+# Deployment- `[x]` Backend Setup
+  - `[x]` Update Flyway migration script from MySQL to PostgreSQL
+  - `[x]` Update `pom.xml` with PostgreSQL and Flyway-PostgreSQL dependencies
+  - `[x]` Update `application.yml` with PostgreSQL connection string and dialect
+  - `[x]` Create Supabase project and get Connection Pooler credentials
+  - `[x]` Deploy Spring Boot API to Render and verify DB connection
+- `[ ]` Frontend Setup (Next Phase)
+  - `[ ]` Update NEXT_PUBLIC_API_URL to point to Render URL
+  - `[ ]` Deploy Next.js to Cloudflare Pages
+- `[ ]` Post-Deployment
+  - `[ ]` Configure UptimeRobot/Cron-job.org to ping the backend APIto set up Gmail App Password (later)
+- `[ ]` Proceed with GitHub pushes and deployment (Supabase, Render, Cloudflare, cron-job)
