@@ -177,7 +177,7 @@ export function WishlistDrawer() {
   // ==========================================
   const moveToCart = (item: WishlistItem) => {
     addItem({
-      id: item.id,
+      productId: item.id,
       name: item.name,
       price: item.price, // ya con descuento si lo tiene
       image: item.image,
