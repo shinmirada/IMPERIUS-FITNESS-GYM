@@ -43,7 +43,7 @@ public class EmailService {
 
             System.out.println("Correo de recuperación enviado a: " + toEmail + " con código: " + code);
 
-        } catch (MessagingException e) {
+        } catch (Exception e) {
             System.err.println("Error al enviar el correo de recuperación a " + toEmail + ": " + e.getMessage());
             // No bloqueamos el flujo si el correo falla en este ejemplo, 
             // pero para producción podrías lanzar una excepción personalizada.
