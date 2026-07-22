@@ -36,7 +36,7 @@ interface CheckoutDialogProps {
 
 
 // WhatsApp de la empresa (cámbialo al definitivo)
-const WHATSAPP_NUMBER = "573135514924" // sin "+" y en formato internacional
+const WHATSAPP_NUMBER = "573013770036" // sin "+" y en formato internacional
 
 export function CheckoutDialog({
   open,
