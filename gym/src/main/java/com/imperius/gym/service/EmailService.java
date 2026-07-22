@@ -39,9 +39,11 @@ public class EmailService {
 
             helper.setText(htmlContent, true);
 
+            System.out.println("INTENTO DE RECUPERACIÓN - Código generado para " + toEmail + ": " + code);
+
             mailSender.send(message);
 
-            System.out.println("Correo de recuperación enviado a: " + toEmail + " con código: " + code);
+            System.out.println("Correo de recuperación enviado exitosamente a: " + toEmail);
 
         } catch (Exception e) {
             System.err.println("Error al enviar el correo de recuperación a " + toEmail + ": " + e.getMessage());

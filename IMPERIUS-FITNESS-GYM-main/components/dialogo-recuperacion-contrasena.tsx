@@ -199,7 +199,18 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
               </Alert>
             )}
 
-            <div className="flex gap-2">
+            <div className="text-center text-sm mb-2">
+              <button 
+                type="button" 
+                onClick={handleEnviarCodigo} 
+                disabled={isLoading}
+                className="text-blue-600 hover:underline bg-transparent border-none cursor-pointer p-0"
+              >
+                {isLoading ? "Reenviando..." : "¿No recibiste el código? Reenviar correo"}
+              </button>
+            </div>
+
+            <div className="flex gap-2 mt-4">
               <Button type="button" variant="outline" onClick={() => setPaso("email")} className="flex-1">
                 Atrás
               </Button>
