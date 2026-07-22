@@ -54,6 +54,11 @@ async function apiFetch<T>(
   const body = await res.json();
 
   if (!res.ok) {
+    // Si es error de validación, extraer los detalles de los campos
+    if (body?.data && typeof body.data === 'object' && body?.message === 'Error de validación') {
+      const fieldErrors = Object.values(body.data).join('. ');
+      throw new Error(fieldErrors || body.message);
+    }
     throw new Error(body?.message || `Error ${res.status}`);
   }
 

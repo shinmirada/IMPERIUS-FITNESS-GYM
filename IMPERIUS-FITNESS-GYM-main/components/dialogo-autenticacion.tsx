@@ -85,6 +85,16 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
     setError("")
     setSuccess("")
 
+    if (registerData.name.trim().length < 2) {
+      setError("El nombre debe tener al menos 2 caracteres")
+      return
+    }
+
+    if (registerData.lastName.trim().length < 2) {
+      setError("El apellido debe tener al menos 2 caracteres")
+      return
+    }
+
     if (registerData.password !== registerData.confirmPassword) {
       setError("Las contraseñas no coinciden")
       return
@@ -95,8 +105,8 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
       return
     }
 
-    if (registerData.documentNumber.length < 6) {
-      setError("El número de documento debe tener al menos 6 dígitos")
+    if (registerData.documentNumber.length < 5) {
+      setError("El número de documento debe tener al menos 5 dígitos")
       return
     }
 
