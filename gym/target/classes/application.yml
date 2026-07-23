@@ -24,20 +24,8 @@ spring:
     locations: classpath:db/migration
 
   mail:
-    host: smtp.gmail.com
-    port: 587
-    username: ${MAIL_USERNAME:imperiusgym64@gmail.com}
-    password: ${MAIL_PASSWORD:aqui_va_el_app_password}
-    properties:
-      mail:
-        smtp:
-          auth: true
-          starttls:
-            enable: true
-            required: true
-          connectiontimeout: 5000
-          timeout: 5000
-          writetimeout: 5000
+    api-key: ${EMAIL_API_KEY:aquiva_tu_apikey}
+    sender: ${MAIL_USERNAME:imperiusgym64@gmail.com}
 
 server:
   port: 8080
