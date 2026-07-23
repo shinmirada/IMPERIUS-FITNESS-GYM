@@ -17,10 +17,10 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class EmailService {
 
-    @Value("${mail.api-key}")
+    @Value("${spring.mail.api-key}")
     private String apiKey;
 
-    @Value("${mail.sender}")
+    @Value("${spring.mail.sender}")
     private String fromEmail;
 
     public void sendPasswordRecoveryEmail(String toEmail, String code) {
