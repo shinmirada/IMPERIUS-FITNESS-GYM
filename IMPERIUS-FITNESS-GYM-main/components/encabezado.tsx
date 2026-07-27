@@ -200,6 +200,14 @@ export function Header() {
               {isAuthenticated ? (
                 <div className="flex items-center gap-2">
                   <DialogoPerfil />
+                  {user?.role === "ADMIN" && (
+                    <Link
+                      href="/admin"
+                      className="text-primary hover:text-white font-medium text-sm mr-2"
+                    >
+                      Panel Admin
+                    </Link>
+                  )}
                   <span className="text-white font-medium text-sm">
                     Hola, {user?.name}
                   </span>
@@ -315,6 +323,15 @@ export function Header() {
                       <span className="text-white font-medium">Hola, {user?.name}</span>
                       <DialogoPerfil />
                     </div>
+                    {user?.role === "ADMIN" && (
+                      <Link
+                        href="/admin"
+                        className="text-primary hover:text-white font-medium mb-2 block"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        Panel de Administración
+                      </Link>
+                    )}
                     <Button
                       variant="outline"
                       onClick={handleLogoutClick}

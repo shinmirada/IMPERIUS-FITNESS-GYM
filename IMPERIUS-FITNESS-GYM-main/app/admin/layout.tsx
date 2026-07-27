@@ -36,6 +36,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/usuarios", label: "Usuarios", icon: Users },
     { href: "/admin/productos", label: "Productos", icon: Package },
     { href: "/admin/ventas", label: "Ventas", icon: ShoppingCart },
+    { href: "/admin/ofertas", label: "Ofertas", icon: Package }, // Puedes cambiar el icono a algo como Tag o Percent
   ]
 
   return (
