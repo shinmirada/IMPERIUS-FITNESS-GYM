@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter, usePathname } from "next/navigation"
 import Link from "next/link"
 import { useAuth } from "@/contexts/contexto-autenticacion"
-import { LayoutDashboard, Users, Package, ShoppingCart, LogOut, Loader2 } from "lucide-react"
+import { LayoutDashboard, Users, Package, ShoppingCart, LogOut, Loader2, Home, Tag } from "lucide-react"
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { user, isAuthenticated, logout } = useAuth()
@@ -36,7 +36,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/usuarios", label: "Usuarios", icon: Users },
     { href: "/admin/productos", label: "Productos", icon: Package },
     { href: "/admin/ventas", label: "Ventas", icon: ShoppingCart },
-    { href: "/admin/ofertas", label: "Ofertas", icon: Package }, // Puedes cambiar el icono a algo como Tag o Percent
+    { href: "/admin/ofertas", label: "Ofertas", icon: Tag },
   ]
 
   return (
@@ -65,7 +65,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             )
           })}
         </nav>
-        <div className="p-4 border-t border-yellow-600/30">
+        <div className="p-4 border-t border-yellow-600/30 space-y-2">
+          <Link
+            href="/"
+            className="flex items-center gap-3 px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 rounded-lg w-full transition-colors"
+          >
+            <Home className="h-5 w-5" />
+            Volver al Sitio
+          </Link>
           <button
             onClick={() => {
               logout()
@@ -81,8 +88,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col min-h-screen overflow-y-auto">
-        <header className="h-16 border-b border-yellow-600/30 flex items-center justify-end px-6 bg-black/50">
-          <span className="text-gray-300 font-medium">Hola, {user?.name} (Admin)</span>
+        <header className="h-16 border-b border-yellow-600/30 flex items-center justify-between px-6 bg-black/50">
+          <Link href="/" className="flex items-center gap-2 text-gray-400 hover:text-primary transition-colors md:hidden">
+            <Home className="h-5 w-5" />
+            <span className="text-sm font-medium">Volver</span>
+          </Link>
+          <span className="text-gray-300 font-medium ml-auto">Hola, {user?.name} (Admin)</span>
         </header>
         <div className="p-6">
           {children}

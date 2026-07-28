@@ -83,13 +83,13 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md bg-black/95 backdrop-blur-sm border border-yellow-600/30 text-white">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-bebas text-2xl">
+          <DialogTitle className="flex items-center gap-2 font-bebas text-2xl text-primary tracking-wider">
             <KeyRound className="h-6 w-6" />
             RECUPERAR CONTRASEÑA
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-gray-400">
             {paso === "email" && "Ingresa tu email para recibir un código de verificación"}
             {paso === "enviado" && "Revisa tu email e ingresa el código de verificación"}
             {paso === "cambiar" && "¡Contraseña cambiada exitosamente!"}
@@ -100,7 +100,7 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
         {paso === "email" && (
           <form onSubmit={handleEnviarCodigo} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="recovery-email">Email de tu cuenta</Label>
+              <Label htmlFor="recovery-email" className="text-gray-300">Email de tu cuenta</Label>
               <Input
                 id="recovery-email"
                 type="email"
@@ -108,6 +108,7 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                className="bg-black/60 border-yellow-600/30 text-white placeholder-gray-500 focus:border-primary"
               />
             </div>
 
@@ -142,19 +143,19 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
         {/* Paso 2: Ingresar código y nueva contraseña */}
         {paso === "enviado" && (
           <form onSubmit={handleCambiarContrasena} className="space-y-4">
-            <Alert className="bg-blue-50 text-blue-900 border-blue-200">
-              <Mail className="h-4 w-4 text-blue-600" />
-              <AlertDescription>
-                Hemos enviado un código de verificación a <strong>{email}</strong>
+            <Alert className="bg-primary/10 text-primary border-yellow-600/30">
+              <Mail className="h-4 w-4 text-primary" />
+              <AlertDescription className="text-gray-300">
+                Hemos enviado un código de verificación a <strong className="text-white">{email}</strong>
                 <br />
-                <span className="text-xs mt-1 block">
+                <span className="text-xs mt-1 block text-gray-400">
                   Revisa tu bandeja de entrada y spam
                 </span>
               </AlertDescription>
             </Alert>
 
             <div className="space-y-2">
-              <Label htmlFor="codigo">Código de Verificación</Label>
+              <Label htmlFor="codigo" className="text-gray-300">Código de Verificación</Label>
               <Input
                 id="codigo"
                 type="text"
@@ -163,11 +164,12 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
                 onChange={(e) => setCodigoVerificacion(e.target.value)}
                 maxLength={6}
                 required
+                className="bg-black/60 border-yellow-600/30 text-white placeholder-gray-500 focus:border-primary text-center text-lg tracking-[0.5em] font-bold"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="nueva-contrasena">Nueva Contraseña</Label>
+              <Label htmlFor="nueva-contrasena" className="text-gray-300">Nueva Contraseña</Label>
               <Input
                 id="nueva-contrasena"
                 type="password"
@@ -176,11 +178,12 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
                 onChange={(e) => setNuevaContrasena(e.target.value)}
                 minLength={6}
                 required
+                className="bg-black/60 border-yellow-600/30 text-white placeholder-gray-500 focus:border-primary"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirmar-contrasena">Confirmar Contraseña</Label>
+              <Label htmlFor="confirmar-contrasena" className="text-gray-300">Confirmar Contraseña</Label>
               <Input
                 id="confirmar-contrasena"
                 type="password"
@@ -189,6 +192,7 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
                 onChange={(e) => setConfirmarContrasena(e.target.value)}
                 minLength={6}
                 required
+                className="bg-black/60 border-yellow-600/30 text-white placeholder-gray-500 focus:border-primary"
               />
             </div>
 
@@ -204,17 +208,17 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
                 type="button" 
                 onClick={handleEnviarCodigo} 
                 disabled={isLoading}
-                className="text-blue-600 hover:underline bg-transparent border-none cursor-pointer p-0"
+                className="text-primary hover:text-primary/80 hover:underline bg-transparent border-none cursor-pointer p-0"
               >
                 {isLoading ? "Reenviando..." : "¿No recibiste el código? Reenviar correo"}
               </button>
             </div>
 
             <div className="flex gap-2 mt-4">
-              <Button type="button" variant="outline" onClick={() => setPaso("email")} className="flex-1">
+              <Button type="button" variant="outline" onClick={() => setPaso("email")} className="flex-1 bg-transparent border-yellow-600/30 text-gray-300 hover:bg-white/5">
                 Atrás
               </Button>
-              <Button type="submit" disabled={isLoading} className="flex-1">
+              <Button type="submit" disabled={isLoading} className="flex-1 bg-primary text-black hover:bg-primary/90 font-bold">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -231,14 +235,14 @@ export function RecuperacionContrasenaDialog({ open, onOpenChange }: Recuperacio
         {/* Paso 3: Éxito */}
         {paso === "cambiar" && (
           <div className="space-y-4">
-            <Alert className="bg-green-50 text-green-900 border-green-200">
-              <CheckCircle2 className="h-4 w-4 text-green-600" />
-              <AlertDescription>
+            <Alert className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <AlertDescription className="text-gray-300">
                 Tu contraseña ha sido cambiada exitosamente. Ya puedes iniciar sesión con tu nueva contraseña.
               </AlertDescription>
             </Alert>
 
-            <Button onClick={handleClose} className="w-full">
+            <Button onClick={handleClose} className="w-full bg-primary text-black hover:bg-primary/90 font-bold">
               Cerrar
             </Button>
           </div>

@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X, User, LogOut, ChevronDown, Home } from "lucide-react"
+import { Menu, X, User, LogOut, ChevronDown, Home, Shield } from "lucide-react"
 import Image from "next/image"
 import { CartDrawer } from "@/components/carrito-compras"
 import { WishlistDrawer } from "./lista-deseos"
@@ -198,18 +198,21 @@ export function Header() {
               <WishlistDrawer />
               <CartDrawer />
               {isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <DialogoPerfil />
+                <div className="flex items-center gap-1.5">
                   {user?.role === "ADMIN" && (
-                    <Link
-                      href="/admin"
-                      className="text-primary hover:text-white font-medium text-sm mr-2"
-                    >
-                      Panel Admin
+                    <Link href="/admin" title="Panel de Administración">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-primary hover:text-black hover:bg-primary h-8 w-8"
+                      >
+                        <Shield className="h-5 w-5" />
+                      </Button>
                     </Link>
                   )}
-                  <span className="text-white font-medium text-sm">
-                    Hola, {user?.name}
+                  <DialogoPerfil />
+                  <span className="text-white font-medium text-sm hidden lg:inline">
+                    {user?.name}
                   </span>
                   <Button
                     variant="outline"
@@ -326,9 +329,10 @@ export function Header() {
                     {user?.role === "ADMIN" && (
                       <Link
                         href="/admin"
-                        className="text-primary hover:text-white font-medium mb-2 block"
+                        className="flex items-center gap-2 text-black bg-primary hover:bg-primary/90 font-semibold px-4 py-2 rounded-lg mb-2 transition-colors"
                         onClick={() => setIsMenuOpen(false)}
                       >
+                        <Shield className="h-4 w-4" />
                         Panel de Administración
                       </Link>
                     )}
