@@ -15,7 +15,7 @@ interface ProductFormDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   product?: any | null
-  onSuccess: () => void
+  onSuccess: (updatedProduct?: any) => void
 }
 
 export function ProductFormDialog({ open, onOpenChange, product, onSuccess }: ProductFormDialogProps) {
@@ -77,14 +77,15 @@ export function ProductFormDialog({ open, onOpenChange, product, onSuccess }: Pr
         price: parseFloat(formData.price)
       }
 
+      let savedProduct;
       if (product) {
         // Edit
-        await adminProductsApi.update(product.id, payload)
+        savedProduct = await adminProductsApi.update(product.id, payload)
       } else {
         // Create
-        await adminProductsApi.create(payload)
+        savedProduct = await adminProductsApi.create(payload)
       }
-      onSuccess()
+      onSuccess(savedProduct)
       onOpenChange(false)
     } catch (err: any) {
       setError(err.message || "Error al guardar el producto")

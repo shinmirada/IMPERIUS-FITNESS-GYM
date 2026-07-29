@@ -30,8 +30,8 @@ export default function AdminProductos() {
     if (!confirm("¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.")) return
     try {
       await adminProductsApi.delete(id)
-      mutate("/api/admin/products")
-      mutate("/api/products")
+      mutate("/api/admin/products", (current: any[] = []) => current.filter(p => p.id !== id), { revalidate: true })
+      mutate("/api/products", (current: any[] = []) => current.filter(p => p.id !== id), { revalidate: true })
       toast({ title: "Producto eliminado", description: "El producto ha sido borrado correctamente." })
     } catch (error) {
       toast({ title: "Error", description: "No se pudo eliminar el producto.", variant: "destructive" })
@@ -48,9 +48,28 @@ export default function AdminProductos() {
     setIsDialogOpen(true)
   }
 
-  const handleFormSuccess = () => {
-    mutate("/api/admin/products")
-    mutate("/api/products")
+  const handleFormSuccess = (updatedProduct?: any) => {
+    if (updatedProduct) {
+      // Optimistic update
+      const updateFn = (current: any[] = []) => {
+        const exists = current.find(p => p.id === updatedProduct.id)
+        if (exists) return current.map(p => p.id === updatedProduct.id ? updatedProduct : p)
+        return [...current, updatedProduct]
+      }
+      mutate("/api/admin/products", updateFn, { revalidate: true })
+      
+      // For public store (only active ones)
+      const updatePublicFn = (current: any[] = []) => {
+        if (!updatedProduct.active) return current.filter(p => p.id !== updatedProduct.id)
+        const exists = current.find(p => p.id === updatedProduct.id)
+        if (exists) return current.map(p => p.id === updatedProduct.id ? updatedProduct : p)
+        return [...current, updatedProduct]
+      }
+      mutate("/api/products", updatePublicFn, { revalidate: true })
+    } else {
+      mutate("/api/admin/products")
+      mutate("/api/products")
+    }
     toast({ title: "Éxito", description: "Producto guardado correctamente." })
   }
 
