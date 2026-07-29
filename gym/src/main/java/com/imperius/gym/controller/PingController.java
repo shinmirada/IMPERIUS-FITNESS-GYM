@@ -17,22 +17,27 @@ public class PingController {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // Endpoint ultra ligero: solo confirma que el servidor está vivo (NO toca la DB)
+    // Endpoint para GitHub Actions (y health checks en general)
     @GetMapping("/health")
     public ResponseEntity<String> health() {
-        return ResponseEntity.ok("ok");
+        return performPing();
     }
 
-    // Ping completo: verifica servidor + base de datos
+    // Endpoint para cron-job.org
     @GetMapping("/ping")
     public ResponseEntity<String> ping() {
+        return performPing();
+    }
+
+    // Lógica compartida: mantiene despierto el Backend y la DB
+    private ResponseEntity<String> performPing() {
         try {
             jdbcTemplate.execute("SELECT 1");
             log.info("Ping OK: Backend y DB activos.");
             return ResponseEntity.ok("ok");
         } catch (Exception e) {
             log.error("Ping DB error: {}", e.getMessage());
-            return ResponseEntity.ok("up");
+            return ResponseEntity.ok("up"); // Retorna 'up' si el backend vive pero la DB falla
         }
     }
 }
