@@ -31,6 +31,7 @@ export default function AdminProductos() {
     try {
       await adminProductsApi.delete(id)
       mutate("/api/admin/products")
+      mutate("/api/products")
       toast({ title: "Producto eliminado", description: "El producto ha sido borrado correctamente." })
     } catch (error) {
       toast({ title: "Error", description: "No se pudo eliminar el producto.", variant: "destructive" })
@@ -48,6 +49,7 @@ export default function AdminProductos() {
   }
 
   const handleFormSuccess = () => {
+    mutate("/api/admin/products")
     mutate("/api/products")
     toast({ title: "Éxito", description: "Producto guardado correctamente." })
   }
