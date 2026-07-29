@@ -4,6 +4,7 @@ C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gy
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\GymApplication.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\service\ReviewService.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\repository\RefreshTokenRepository.java
+C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\ResetPasswordRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\ChangePasswordRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\UpdateProfileRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\response\WishlistItemResponse.java
@@ -11,6 +12,7 @@ C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gy
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\response\CartResponse.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\entity\PurchaseItem.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\entity\Notification.java
+C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\controller\PingController.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\repository\NotificationRepository.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\response\NotificationResponse.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\controller\CartController.java
@@ -50,11 +52,13 @@ C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gy
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\entity\CartItem.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\CartItemRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\repository\PurchaseRepository.java
+C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\service\EmailService.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\service\WishlistService.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\repository\CartItemRepository.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\OfferRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\response\ReviewResponse.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\controller\PurchaseController.java
+C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\controller\AdminPurchaseController.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\repository\UserRepository.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\service\NotificationService.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\RefreshTokenRequest.java
@@ -67,5 +71,6 @@ C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gy
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\exception\DuplicateResourceException.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\security\UserDetailsServiceImpl.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\exception\InvalidTokenException.java
+C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\request\ForgotPasswordRequest.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\config\SecurityConfig.java
 C:\Users\shinm\OneDrive\Escritorio\gym trabajo\gym\src\main\java\com\imperius\gym\dto\response\AuthResponse.java

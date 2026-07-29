@@ -16,6 +16,8 @@ public class PurchaseResponse {
     private String paymentMethod;
     private LocalDateTime createdAt;
     private List<PurchaseItemResponse> items;
+    private String userEmail;
+    private String userName;
 
     @Data @Builder @NoArgsConstructor @AllArgsConstructor
     public static class PurchaseItemResponse {

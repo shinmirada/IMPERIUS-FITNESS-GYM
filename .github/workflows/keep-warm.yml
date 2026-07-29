@@ -1,0 +1,40 @@
+name: Keep Render awake
+
+# Mantiene el backend de Render despierto SOLO durante el horario del Gym:
+# Lunes a Viernes: 5:00am a 9:00pm (hora Colombia, UTC-5)
+# Sábados y Domingos: 8:00am a 3:00pm (hora Colombia, UTC-5)
+# De noche se ahorran horas de Render.
+
+on:
+  schedule:
+    # --- LUNES A VIERNES (5:00am a 9:00pm COL) ---
+    # 5:00am a 6:59pm COL = 10:00 a 23:59 UTC (Lunes a Viernes)
+    - cron: "*/10 10-23 * * 1-5"
+    # 7:00pm a 8:59pm COL = 00:00 a 01:59 UTC (Martes a Sábado)
+    - cron: "*/10 0-1 * * 2-6"
+    # 9:00pm COL exacto = 02:00 UTC (Martes a Sábado) - último ping al cerrar
+    - cron: "0 2 * * 2-6"
+
+    # --- SÁBADOS Y DOMINGOS (8:00am a 3:00pm COL) ---
+    # 8:00am a 2:59pm COL = 13:00 a 19:59 UTC (Sábados y Domingos)
+    - cron: "*/10 13-19 * * 0,6"
+    # 3:00pm COL exacto = 20:00 UTC (Sábados y Domingos) - último ping al cerrar
+    - cron: "0 20 * * 0,6"
+    
+  workflow_dispatch: # permite ejecutarlo a mano para probar
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping /health
+        env:
+          # URL del backend del Gym
+          RENDER_URL: https://imperius-gym-2029.onrender.com
+        run: |
+          echo "Pinging $RENDER_URL/api/public/health ..."
+          curl --fail --silent --show-error \
+               --retry 3 --retry-delay 10 --max-time 60 \
+               "$RENDER_URL/api/public/health" \
+            && echo " OK: servidor despierto" \
+            || echo " Aviso: el ping falló (posible arranque en frío); el próximo lo despertará"

@@ -62,10 +62,20 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
+
+    if (!loginData.email.trim()) {
+      setError("⚠️ Ingresa tu email")
+      return
+    }
+    if (!loginData.password) {
+      setError("⚠️ Ingresa tu contraseña")
+      return
+    }
+
     setIsLoading(true)
 
     try {
-      await login(loginData.email, loginData.password)
+      await login(loginData.email.trim().toLowerCase(), loginData.password)
       setSuccess("¡Sesión iniciada correctamente! Bienvenido de vuelta")
 
       setTimeout(() => {
@@ -74,7 +84,18 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
         onSuccess?.()
       }, 1500)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al iniciar sesión")
+      const msg = err instanceof Error ? err.message : ""
+      if (msg.includes("incorrectos") || msg.includes("Credenciales")) {
+        setError("⚠️ Email o contraseña incorrectos. Revisa tus datos")
+      } else if (msg.includes("Sesión expirada")) {
+        setError("⚠️ Tu sesión ha expirado. Ingresa tus datos de nuevo")
+      } else if (msg.includes("Error interno") || msg.includes("Failed to fetch") || msg.includes("fetch")) {
+        setError("⚠️ No se pudo conectar con el servidor. Intenta de nuevo en unos segundos")
+      } else if (msg) {
+        setError(`⚠️ ${msg}`)
+      } else {
+        setError("⚠️ Error al iniciar sesión. Intenta de nuevo")
+      }
     } finally {
       setIsLoading(false)
     }
@@ -85,18 +106,59 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
     setError("")
     setSuccess("")
 
-    if (registerData.password !== registerData.confirmPassword) {
-      setError("Las contraseñas no coinciden")
+    // ── Validaciones específicas por campo ──
+    if (!registerData.name.trim()) {
+      setError("⚠️ El campo Nombre es obligatorio")
+      return
+    }
+    if (registerData.name.trim().length < 2) {
+      setError("⚠️ El nombre debe tener al menos 2 caracteres")
       return
     }
 
+    if (!registerData.lastName.trim()) {
+      setError("⚠️ El campo Apellidos es obligatorio")
+      return
+    }
+    if (registerData.lastName.trim().length < 2) {
+      setError("⚠️ Los apellidos deben tener al menos 2 caracteres")
+      return
+    }
+
+    if (!registerData.documentNumber.trim()) {
+      setError("⚠️ El número de documento es obligatorio")
+      return
+    }
+    if (registerData.documentNumber.trim().length < 5) {
+      setError("⚠️ El número de documento debe tener al menos 5 dígitos")
+      return
+    }
+
+    if (!registerData.email.trim()) {
+      setError("⚠️ El campo Email es obligatorio")
+      return
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(registerData.email)) {
+      setError("⚠️ Ingresa un email válido (ej: tucorreo@gmail.com)")
+      return
+    }
+
+    if (!registerData.password) {
+      setError("⚠️ La contraseña es obligatoria")
+      return
+    }
     if (registerData.password.length < 6) {
-      setError("La contraseña debe tener al menos 6 caracteres")
+      setError("⚠️ La contraseña debe tener al menos 6 caracteres")
       return
     }
 
-    if (registerData.documentNumber.length < 6) {
-      setError("El número de documento debe tener al menos 6 dígitos")
+    if (!registerData.confirmPassword) {
+      setError("⚠️ Debes confirmar tu contraseña")
+      return
+    }
+    if (registerData.password !== registerData.confirmPassword) {
+      setError("⚠️ Las contraseñas no coinciden. Revísalas e intenta de nuevo")
       return
     }
 
@@ -104,11 +166,11 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
 
     try {
       await register(
-        registerData.name,
-        registerData.lastName,
+        registerData.name.trim(),
+        registerData.lastName.trim(),
         registerData.documentType,
-        registerData.documentNumber,
-        registerData.email,
+        registerData.documentNumber.trim(),
+        registerData.email.trim().toLowerCase(),
         registerData.password
       )
       setSuccess("¡Cuenta creada exitosamente! Bienvenido a Imperius Fitness Gym")
@@ -119,7 +181,19 @@ export function AuthDialog({ open, onOpenChange, onSuccess, defaultTab = "login"
         onSuccess?.()
       }, 2000)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al registrarse")
+      const msg = err instanceof Error ? err.message : ""
+      // Traducir errores comunes del backend a mensajes amigables
+      if (msg.includes("email ya está registrado")) {
+        setError("⚠️ Este email ya tiene una cuenta. ¿Quieres iniciar sesión?")
+      } else if (msg.includes("documento ya está registrado")) {
+        setError("⚠️ Este número de documento ya está registrado con otra cuenta")
+      } else if (msg.includes("Error interno") || msg.includes("Failed to fetch") || msg.includes("fetch")) {
+        setError("⚠️ No se pudo conectar con el servidor. Intenta de nuevo en unos segundos")
+      } else if (msg) {
+        setError(`⚠️ ${msg}`)
+      } else {
+        setError("⚠️ Ocurrió un error inesperado. Intenta de nuevo")
+      }
     } finally {
       setIsLoading(false)
     }

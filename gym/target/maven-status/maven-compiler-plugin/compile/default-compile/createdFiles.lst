@@ -58,6 +58,7 @@ com\imperius\gym\entity\ReviewReply.class
 com\imperius\gym\dto\response\ApiResponse.class
 com\imperius\gym\controller\AuthController.class
 com\imperius\gym\dto\response\ApiResponse$ApiResponseBuilder.class
+com\imperius\gym\service\EmailService.class
 com\imperius\gym\entity\WishlistItem.class
 com\imperius\gym\entity\User$UserBuilder.class
 com\imperius\gym\dto\response\NotificationResponse$NotificationResponseBuilder.class
@@ -66,8 +67,10 @@ com\imperius\gym\dto\response\UserResponse.class
 com\imperius\gym\dto\response\ProductResponse.class
 com\imperius\gym\dto\response\ReviewResponse$ReplyResponse.class
 com\imperius\gym\entity\PurchaseItem$PurchaseItemBuilder.class
+com\imperius\gym\dto\request\ResetPasswordRequest.class
 com\imperius\gym\dto\response\AuthResponse$AuthResponseBuilder.class
 com\imperius\gym\dto\response\WishlistItemResponse$WishlistItemResponseBuilder.class
+com\imperius\gym\controller\AdminPurchaseController.class
 com\imperius\gym\dto\response\PurchaseResponse$PurchaseItemResponse.class
 com\imperius\gym\dto\request\ChangePasswordRequest.class
 com\imperius\gym\dto\response\UserResponse$UserResponseBuilder.class
@@ -99,4 +102,5 @@ com\imperius\gym\entity\User$Role.class
 com\imperius\gym\dto\request\ReviewRequest.class
 com\imperius\gym\service\ProductService.class
 com\imperius\gym\exception\ResourceNotFoundException.class
+com\imperius\gym\dto\request\ForgotPasswordRequest.class
 com\imperius\gym\dto\response\PurchaseResponse$PurchaseItemResponse$PurchaseItemResponseBuilder.class

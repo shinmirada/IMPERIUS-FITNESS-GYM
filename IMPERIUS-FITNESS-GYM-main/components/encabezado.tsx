@@ -5,10 +5,12 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X, User, LogOut, ChevronDown, Home } from "lucide-react"
+import { Menu, X, User, LogOut, ChevronDown, Home, Shield } from "lucide-react"
 import Image from "next/image"
 import { CartDrawer } from "@/components/carrito-compras"
 import { WishlistDrawer } from "./lista-deseos"
+import { Notificaciones } from "./notificaciones"
+import { DialogoPerfil } from "./dialogo-perfil"
 import { useAuth } from "@/contexts/contexto-autenticacion"
 import { AuthDialog } from "@/components/dialogo-autenticacion"
 import {
@@ -192,12 +194,25 @@ export function Header() {
 
             {/* Botones de acción */}
             <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+              <Notificaciones />
               <WishlistDrawer />
               <CartDrawer />
               {isAuthenticated ? (
-                <div className="flex items-center gap-2">
-                  <span className="text-white font-medium text-sm">
-                    Hola, {user?.name}
+                <div className="flex items-center gap-1.5">
+                  {user?.role === "ADMIN" && (
+                    <Link href="/admin" title="Panel de Administración">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="text-primary hover:text-black hover:bg-primary h-8 w-8"
+                      >
+                        <Shield className="h-5 w-5" />
+                      </Button>
+                    </Link>
+                  )}
+                  <DialogoPerfil />
+                  <span className="text-white font-medium text-sm hidden lg:inline">
+                    {user?.name}
                   </span>
                   <Button
                     variant="outline"
@@ -306,10 +321,21 @@ export function Header() {
                 </button>
 
                 {isAuthenticated ? (
-                  <>
-                    <div className="text-white font-medium">
-                      Hola, {user?.name}
+                  <div className="flex flex-col gap-2 p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-white font-medium">Hola, {user?.name}</span>
+                      <DialogoPerfil />
                     </div>
+                    {user?.role === "ADMIN" && (
+                      <Link
+                        href="/admin"
+                        className="flex items-center gap-2 text-black bg-primary hover:bg-primary/90 font-semibold px-4 py-2 rounded-lg mb-2 transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        <Shield className="h-4 w-4" />
+                        Panel de Administración
+                      </Link>
+                    )}
                     <Button
                       variant="outline"
                       onClick={handleLogoutClick}
@@ -318,7 +344,7 @@ export function Header() {
                       <LogOut className="mr-2 h-4 w-4" />
                       Cerrar Sesión
                     </Button>
-                  </>
+                  </div>
                 ) : (
                   <div className="flex flex-col gap-2 mt-2">
                     <Button

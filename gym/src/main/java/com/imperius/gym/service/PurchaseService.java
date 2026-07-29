@@ -80,6 +80,18 @@ public class PurchaseService {
         return toResponse(saved);
     }
 
+    /* ─── ADMIN: ALL PURCHASES ────────────────────────────── */
+    @Transactional(readOnly = true)
+    public List<PurchaseResponse> getAllPurchases() {
+        return purchaseRepository.findAllByOrderByCreatedAtDesc()
+                .stream().map(p -> {
+                    PurchaseResponse res = toResponse(p);
+                    res.setUserEmail(p.getUser().getEmail());
+                    res.setUserName(p.getUser().getName() + " " + p.getUser().getLastName());
+                    return res;
+                }).collect(Collectors.toList());
+    }
+
     /* ─── Helpers ─────────────────────────────────────────── */
     private PurchaseResponse toResponse(Purchase p) {
         List<PurchaseResponse.PurchaseItemResponse> items = p.getItems().stream()

@@ -54,6 +54,11 @@ async function apiFetch<T>(
   const body = await res.json();
 
   if (!res.ok) {
+    // Si es error de validación, extraer los detalles de los campos
+    if (body?.data && typeof body.data === 'object' && body?.message === 'Error de validación') {
+      const fieldErrors = Object.values(body.data).join('. ');
+      throw new Error(fieldErrors || body.message);
+    }
     throw new Error(body?.message || `Error ${res.status}`);
   }
 
@@ -113,6 +118,18 @@ export const authApi = {
     apiFetch<any>("/api/auth/recover-password", {
       method: "POST",
       body: JSON.stringify({ email, securityAnswer, newPassword }),
+    }),
+
+  forgotPassword: (email: string) =>
+    apiFetch<any>("/api/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+
+  resetPassword: (email: string, code: string, newPassword: string) =>
+    apiFetch<any>("/api/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ email, code, newPassword }),
     }),
 };
 
@@ -203,4 +220,19 @@ export const adminUsersApi = {
   getAll: () => apiFetch<any[]>("/api/admin/users"),
   getById: (id: number) => apiFetch<any>(`/api/admin/users/${id}`),
   delete: (id: number) => apiFetch<void>(`/api/admin/users/${id}`, { method: "DELETE" }),
+};
+
+/* ─── Admin Products API ────────────────────────────────────────────── */
+export const adminProductsApi = {
+  create: (data: any) =>
+    apiFetch<any>("/api/products", { method: "POST", body: JSON.stringify(data) }),
+  update: (id: string, data: any) =>
+    apiFetch<any>(`/api/products/${id}`, { method: "PUT", body: JSON.stringify(data) }),
+  delete: (id: string) =>
+    apiFetch<void>(`/api/products/${id}`, { method: "DELETE" }),
+};
+
+/* ─── Admin Purchases API ───────────────────────────────────────────── */
+export const adminPurchasesApi = {
+  getAll: () => apiFetch<any[]>("/api/admin/purchases"),
 };

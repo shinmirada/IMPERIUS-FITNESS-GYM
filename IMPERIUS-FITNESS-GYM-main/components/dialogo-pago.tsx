@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   Dialog,
   DialogContent,
@@ -12,10 +12,10 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Separator } from "@/components/ui/separator"
-import { CreditCard, Truck, CheckCircle2 } from "lucide-react"
+import { Truck, CheckCircle2 } from "lucide-react"
 import { useCart } from "@/contexts/contexto-carrito"
+import { useAuth } from "@/contexts/contexto-autenticacion"
 
 interface CheckoutItem {
   id: string
@@ -33,11 +33,10 @@ interface CheckoutDialogProps {
   onSuccess?: () => void
 }
 
-// ENDPOINT PHP
-const ORDER_ENDPOINT = "http://localhost/php/send-order.php"
+
 
 // WhatsApp de la empresa (cámbialo al definitivo)
-const WHATSAPP_NUMBER = "573104924160" // sin "+" y en formato internacional
+const WHATSAPP_NUMBER = "573013770036" // sin "+" y en formato internacional
 
 export function CheckoutDialog({
   open,
@@ -46,6 +45,7 @@ export function CheckoutDialog({
   onSuccess,
 }: CheckoutDialogProps) {
   const { items: cartItems, total, clearCart } = useCart()
+  const { user } = useAuth()
 
   // Si recibimos items externos, usamos esos, si no, usamos el carrito
   const items = externalItems || cartItems
@@ -53,20 +53,25 @@ export function CheckoutDialog({
     ? externalItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
     : total
 
-  const [paymentMethod, setPaymentMethod] = useState<"contra-entrega" | "transferencia">(
-    "contra-entrega",
-  )
   const [orderComplete, setOrderComplete] = useState(false)
   const [isSending, setIsSending] = useState(false)
 
   // -------- Estados del formulario --------
-  const [nombre, setNombre] = useState("")
+  const [nombre, setNombre] = useState(user ? `${user.name} ${user.lastName}` : "")
   const [telefono, setTelefono] = useState("")
-  const [email, setEmail] = useState("")
+  const [email, setEmail] = useState(user ? user.email : "")
   const [direccion, setDireccion] = useState("")
   const [ciudad, setCiudad] = useState("")
   const [barrio, setBarrio] = useState("")
   const [detalles, setDetalles] = useState("")
+
+  // Sincronizar datos si el usuario carga después
+  useEffect(() => {
+    if (user) {
+      setNombre(`${user.name} ${user.lastName}`)
+      setEmail(user.email)
+    }
+  }, [user])
 
   // Calcular envío (solo para productos físicos)
   const hasPhysicalProducts = items.some((item) => item.type === "product")
@@ -91,69 +96,27 @@ export function CheckoutDialog({
 
     setIsSending(true)
 
-    // ID de pedido simple (como el que mostramos en el correo)
+    // ID de pedido simple para el mensaje
     const orderId = Math.random().toString(36).substr(2, 9).toUpperCase()
 
-    const payload = {
-      orderId,
-      customer: {
-        name: nombre || "Sin nombre",
-        phone: telefono || "Sin teléfono",
-        email: email || "Sin correo",
-      },
-      shipping: hasPhysicalProducts
-        ? {
-            address: direccion || "No especificada",
-            barrio: barrio || "No especificado",
-            city: ciudad || "No especificada",
-            details: detalles || "Sin detalles",
-          }
-        : {
-            address: "No aplica (sin productos físicos)",
-            barrio: "No aplica",
-            city: "No aplica",
-            details: detalles || "Sin detalles",
-          },
-      items: items.map((item) => ({
-        name: item.name,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-      summary: {
-        subtotal: calculatedTotal,
-        shipping,
-        total: finalTotal,
-      },
-      paymentMethod,
-    }
-
     try {
-      const res = await fetch(ORDER_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      })
-
-      const data = await res.json().catch(() => null)
-
-      if (!res.ok || !data?.success) {
-        console.error("Error al enviar pedido:", data)
-        alert("Ocurrió un error al enviar el pedido. Inténtalo de nuevo.")
-        setIsSending(false)
-        return
-      }
-
-      // Si todo OK -> mostrar pantalla de confirmación
+      // Mostrar pantalla de confirmación
       setOrderComplete(true)
 
-      // Si eligió transferencia bancaria, abrir WhatsApp en otra pestaña
-      if (paymentMethod === "transferencia") {
-        const msg = encodeURIComponent(
-          `Hola, soy ${nombre || "un cliente"} y acabo de realizar un pedido #${orderId}. ` +
-            `Quisiera que me envíen los datos para la transferencia bancaria.`,
-        )
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank")
-      }
+      // Enviar mensaje por WhatsApp
+      const detallesEnvio = hasPhysicalProducts
+        ? `\n\n*Envío:*\nDirección: ${direccion}\nBarrio: ${barrio}\nCiudad: ${ciudad}\nDetalles: ${detalles || "N/A"}`
+        : ""
+
+      const formatPrice = (val: number) => val.toLocaleString("es-CO", { style: "currency", currency: "COP", minimumFractionDigits: 0 })
+      const listaProductos = items.map(item => `${item.name} (x${item.quantity})`).join(", ")
+
+      const msg = encodeURIComponent(
+        `Hola, pedido numero ${orderId} a nombre de ${nombre || "un cliente"}, producto(s) ${listaProductos}, precio total ${formatPrice(finalTotal)}.` + detallesEnvio
+      )
+      
+      // Abrir WhatsApp en otra pestaña
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank")
 
       // Limpiar carrito si es compra normal (no externa)
       if (!externalItems) {
@@ -166,9 +129,9 @@ export function CheckoutDialog({
         onOpenChange(false)
         if (onSuccess) onSuccess()
       }, 2500)
-    } catch (error) {
+    } catch (error: any) {
       console.error(error)
-      alert("Ocurrió un error al enviar el pedido. Inténtalo de nuevo.")
+      alert("Ocurrió un error al enviar el pedido.")
     } finally {
       setIsSending(false)
     }
@@ -300,38 +263,7 @@ export function CheckoutDialog({
 
           <Separator />
 
-          {/* Método de pago */}
-          <div className="space-y-4">
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <CreditCard className="h-5 w-5" />
-              Método de Pago
-            </h3>
-            <RadioGroup
-              value={paymentMethod}
-              onValueChange={(v) => setPaymentMethod(v as "contra-entrega" | "transferencia")}
-            >
-              <div className="flex cursor-pointer items-center space-x-2 rounded-lg border p-4 hover:border-primary">
-                <RadioGroupItem value="contra-entrega" id="contra-entrega" />
-                <Label htmlFor="contra-entrega" className="flex-1 cursor-pointer">
-                  <div className="font-semibold">Pago Contra Entrega</div>
-                  <div className="text-sm text-muted-foreground">
-                    Paga en efectivo al recibir tu pedido.
-                  </div>
-                </Label>
-              </div>
-              <div className="flex cursor-pointer items-center space-x-2 rounded-lg border p-4 hover:border-primary">
-                <RadioGroupItem value="transferencia" id="transferencia" />
-                <Label htmlFor="transferencia" className="flex-1 cursor-pointer">
-                  <div className="font-semibold">Transferencia Bancaria</div>
-                  <div className="text-sm text-muted-foreground">
-                    Te contactaremos por WhatsApp para enviarte los datos bancarios.
-                  </div>
-                </Label>
-              </div>
-            </RadioGroup>
-          </div>
 
-          <Separator />
 
           {/* Resumen del pedido */}
           <div className="space-y-3 rounded-lg bg-muted/50 p-4">

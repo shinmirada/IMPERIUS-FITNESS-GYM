@@ -1,0 +1,12 @@
+# Deployment- `[x]` Backend Setup
+  - `[x]` Update Flyway migration script from MySQL to PostgreSQL
+  - `[x]` Update `pom.xml` with PostgreSQL and Flyway-PostgreSQL dependencies
+  - `[x]` Update `application.yml` with PostgreSQL connection string and dialect
+  - `[x]` Create Supabase project and get Connection Pooler credentials
+  - `[x]` Deploy Spring Boot API to Render and verify DB connection
+- `[ ]` Frontend Setup (Next Phase)
+  - `[ ]` Update NEXT_PUBLIC_API_URL to point to Render URL
+  - `[ ]` Deploy Next.js to Cloudflare Pages
+- `[ ]` Post-Deployment
+  - `[ ]` Configure UptimeRobot/Cron-job.org to ping the backend APIto set up Gmail App Password (later)
+- `[ ]` Proceed with GitHub pushes and deployment (Supabase, Render, Cloudflare, cron-job)
