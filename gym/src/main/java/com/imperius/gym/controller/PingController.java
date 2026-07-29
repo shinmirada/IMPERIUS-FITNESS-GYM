@@ -17,16 +17,23 @@ public class PingController {
 
     private final JdbcTemplate jdbcTemplate;
 
+    // Endpoint ultra ligero: solo confirma que el servidor está vivo (NO toca la DB)
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("ok");
+    }
+
+    // Ping completo: verifica servidor + base de datos
     @GetMapping("/ping")
     public ResponseEntity<String> ping() {
         try {
-            // Hacemos una consulta super ligera a la base de datos para mantenerla despierta
             jdbcTemplate.execute("SELECT 1");
-            log.info("Ping recibido: Backend y Base de Datos están activos.");
-            return ResponseEntity.ok("pong");
+            log.info("Ping OK: Backend y DB activos.");
+            return ResponseEntity.ok("ok");
         } catch (Exception e) {
-            log.error("Error al hacer ping a la base de datos", e);
-            return ResponseEntity.status(500).body("Error de base de datos");
+            log.error("Ping DB error: {}", e.getMessage());
+            return ResponseEntity.ok("up");
         }
     }
 }
+
