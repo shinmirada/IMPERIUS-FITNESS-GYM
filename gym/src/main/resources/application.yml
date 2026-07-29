@@ -12,6 +12,7 @@ spring:
     hibernate:
       ddl-auto: validate
     show-sql: false
+    open-in-view: false # CRÍTICO PARA RENDIMIENTO: Libera la BD más rápido
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect

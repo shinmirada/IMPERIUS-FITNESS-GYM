@@ -3,37 +3,20 @@
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, Package, ShoppingCart } from "lucide-react"
-import { adminUsersApi, productsApi, adminPurchasesApi } from "@/lib/api-client"
+import useSWR from "swr"
+import { fetcher } from "@/lib/api-client"
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState({
-    users: 0,
-    products: 0,
-    orders: 0
-  })
-  const [loading, setLoading] = useState(true)
+  const { data: users = [], isLoading: loadingUsers } = useSWR("/api/admin/users", fetcher)
+  const { data: products = [], isLoading: loadingProducts } = useSWR("/api/products", fetcher)
+  const { data: purchases = [], isLoading: loadingPurchases } = useSWR("/api/admin/purchases", fetcher)
 
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const [users, products, purchases] = await Promise.all([
-          adminUsersApi.getAll(),
-          productsApi.getAll(),
-          adminPurchasesApi.getAll()
-        ])
-        setStats({
-          users: users.length,
-          products: products.length,
-          orders: purchases.length
-        })
-      } catch (error) {
-        console.error("Error fetching stats:", error)
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchStats()
-  }, [])
+  const loading = loadingUsers || loadingProducts || loadingPurchases
+  const stats = {
+    users: users.length,
+    products: products.length,
+    orders: purchases.length
+  }
 
   return (
     <div className="space-y-6">

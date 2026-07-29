@@ -7,35 +7,19 @@ import Link from "next/link"
 import { useState, useEffect } from "react"
 import { ProductQuickView } from "./vista-rapida-producto"
 import { CalificacionEstrellas } from "./calificacion-estrellas"
-import { productsApi } from "@/lib/api-client"
+import useSWR from "swr"
+import { fetcher } from "@/lib/api-client"
 
 export function ShopSection() {
-  const [featuredProducts, setFeaturedProducts] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { data: featuredProducts = [], error: swrError, isLoading } = useSWR("/api/products/featured", fetcher)
+  
+  const loading = isLoading
+  const error = swrError ? "No se pudieron cargar los productos destacados." : null
 
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null)
   const [showQuickView, setShowQuickView] = useState(false)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-
-  const loadFeaturedProducts = async () => {
-    try {
-      setLoading(true)
-      setError(null)
-      const data = await productsApi.getFeatured()
-      setFeaturedProducts(data || [])
-    } catch (e: any) {
-      console.error("Error cargando productos destacados:", e)
-      setError("No se pudieron cargar los productos destacados.")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    loadFeaturedProducts()
-  }, [])
 
   // Carrusel automático
   useEffect(() => {

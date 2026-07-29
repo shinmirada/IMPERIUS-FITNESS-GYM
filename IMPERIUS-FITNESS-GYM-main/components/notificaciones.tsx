@@ -5,49 +5,28 @@ import { Bell, Check, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { notificationsApi } from "@/lib/api-client"
+import { notificationsApi, fetcher } from "@/lib/api-client"
+import useSWR, { mutate } from "swr"
 import { useAuth } from "@/contexts/contexto-autenticacion"
 import { formatDistanceToNow } from "date-fns"
 import { es } from "date-fns/locale"
 
 export function Notificaciones() {
   const { isAuthenticated } = useAuth()
-  const [notifications, setNotifications] = useState<any[]>([])
-  const [loading, setLoading] = useState(false)
+  const { data: notifications = [], isLoading: loading } = useSWR(
+    isAuthenticated ? "/api/notifications" : null,
+    fetcher,
+    { refreshInterval: 60000 }
+  )
+  
   const [open, setOpen] = useState(false)
 
-  const unreadCount = notifications.filter((n) => !n.read).length
-
-  const fetchNotifications = async () => {
-    if (!isAuthenticated) return
-    try {
-      setLoading(true)
-      const data = await notificationsApi.getAll()
-      setNotifications(data || [])
-    } catch (error) {
-      console.error("Error al cargar notificaciones:", error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  // Cargar notificaciones iniciales y cada minuto
-  useEffect(() => {
-    if (isAuthenticated) {
-      fetchNotifications()
-      const interval = setInterval(fetchNotifications, 60000)
-      return () => clearInterval(interval)
-    } else {
-      setNotifications([])
-    }
-  }, [isAuthenticated])
+  const unreadCount = notifications.filter((n: any) => !n.read).length
 
   const handleMarkAsRead = async (id: number) => {
     try {
       await notificationsApi.markAsRead(id)
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, read: true } : n))
-      )
+      mutate("/api/notifications")
     } catch (error) {
       console.error("Error al marcar como leída:", error)
     }
@@ -56,7 +35,7 @@ export function Notificaciones() {
   const handleMarkAllAsRead = async () => {
     try {
       await notificationsApi.markAllAsRead()
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })))
+      mutate("/api/notifications")
     } catch (error) {
       console.error("Error al marcar todas como leídas:", error)
     }

@@ -4,10 +4,20 @@
 import { useEffect, useMemo, useState, FormEvent } from "react"
 import { OfferSystem, type ProductOffer } from "@/lib/sistema-ofertas"
 import { Button } from "@/components/ui/button"
-import { productsApi } from "@/lib/api-client"
+import useSWR from "swr"
+import { fetcher } from "@/lib/api-client"
 
 export default function AdminOfertasPage() {
-  const [products, setProducts] = useState<{ id: string; name: string; basePrice: number }[]>([])
+  const { data: apiProducts = [] } = useSWR("/api/products", fetcher)
+  
+  const products = useMemo(() => {
+    return apiProducts.map((p: any) => ({
+      id: p.id,
+      name: p.name,
+      basePrice: Number(p.price),
+    }))
+  }, [apiProducts])
+
   const [selectedProductId, setSelectedProductId] = useState<string>("")
   const [originalPrice, setOriginalPrice] = useState<string>("")
   const [currentPrice, setCurrentPrice] = useState<string>("")
@@ -20,25 +30,6 @@ export default function AdminOfertasPage() {
   const [expiredOffers, setExpiredOffers] = useState<ProductOffer[]>([])
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
-
-  // Cargar productos desde la API
-  useEffect(() => {
-    const loadProducts = async () => {
-      try {
-        const data = await productsApi.getAll()
-        setProducts(
-          data.map((p: any) => ({
-            id: p.id,
-            name: p.name,
-            basePrice: Number(p.price),
-          }))
-        )
-      } catch (error) {
-        console.error("Error al cargar productos:", error)
-      }
-    }
-    loadProducts()
-  }, [])
 
   const selectedProduct = useMemo(
     () => products.find((p) => p.id === selectedProductId) || null,
