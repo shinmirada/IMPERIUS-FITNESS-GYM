@@ -14,42 +14,23 @@ import { Button } from "@/components/ui/button"
 import { Trash2, Edit, Plus, Image as ImageIcon } from "lucide-react"
 import { useToast } from "@/components/ui/use-toast"
 import Image from "next/image"
+import useSWR, { mutate } from "swr"
+import { fetcher } from "@/lib/api-client"
 
 import { ProductFormDialog } from "@/components/dialogo-producto"
 
 export default function AdminProductos() {
-  const [products, setProducts] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: products = [], isLoading: loading } = useSWR("/api/products", fetcher)
+  
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null)
   const { toast } = useToast()
-
-  const fetchProducts = async () => {
-    try {
-      setLoading(true)
-      const data = await productsApi.getAll()
-      setProducts(data)
-    } catch (error) {
-      console.error("Error al cargar productos:", error)
-      toast({
-        title: "Error",
-        description: "No se pudieron cargar los productos.",
-        variant: "destructive"
-      })
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    fetchProducts()
-  }, [])
 
   const handleDelete = async (id: string) => {
     if (!confirm("¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.")) return
     try {
       await adminProductsApi.delete(id)
-      setProducts(products.filter(p => p.id !== id))
+      mutate("/api/products")
       toast({ title: "Producto eliminado", description: "El producto ha sido borrado correctamente." })
     } catch (error) {
       toast({ title: "Error", description: "No se pudo eliminar el producto.", variant: "destructive" })
@@ -67,7 +48,7 @@ export default function AdminProductos() {
   }
 
   const handleFormSuccess = () => {
-    fetchProducts()
+    mutate("/api/products")
     toast({ title: "Éxito", description: "Producto guardado correctamente." })
   }
 

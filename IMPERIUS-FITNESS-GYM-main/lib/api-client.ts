@@ -65,6 +65,8 @@ async function apiFetch<T>(
   return body.data as T;
 }
 
+export const fetcher = (url: string) => apiFetch(url);
+
 async function tryRefresh(refreshToken: string): Promise<boolean> {
   try {
     const res = await fetch(`${API_BASE}/api/auth/refresh`, {

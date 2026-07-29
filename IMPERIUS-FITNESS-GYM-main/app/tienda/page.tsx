@@ -8,7 +8,8 @@ import { Header } from "@/components/encabezado"
 import { Footer } from "@/components/pie-pagina"
 import { ProductQuickView } from "@/components/vista-rapida-producto"
 import { CalificacionEstrellas } from "@/components/calificacion-estrellas"
-import { productsApi } from "@/lib/api-client"
+import useSWR from "swr"
+import { fetcher } from "@/lib/api-client"
 
 // Categorías principales
 const mainCategories = [
@@ -43,33 +44,16 @@ const accessorySubcategories = [
 ]
 
 export default function TiendaPage() {
-  const [allProducts, setAllProducts] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const { data: allProducts = [], error: swrError, isLoading } = useSWR("/api/products", fetcher)
+  
+  const loading = isLoading
+  const error = swrError ? swrError.message || "Error al cargar productos" : null
 
   const [selectedCategory, setSelectedCategory] = useState("todos")
   const [selectedSubcategory, setSelectedSubcategory] = useState("todos")
   const [showSubcategoryFilter, setShowSubcategoryFilter] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null)
   const [showQuickView, setShowQuickView] = useState(false)
-
-  const loadProducts = async () => {
-    try {
-      setLoading(true)
-      setError(null)
-      const data = await productsApi.getAll()
-      setAllProducts(data || [])
-    } catch (e: any) {
-      setError(e.message || "Error al cargar productos")
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  // Cargar productos desde la API al montar
-  useEffect(() => {
-    loadProducts()
-  }, [])
 
   // Filtrado de productos
   const filteredProducts = allProducts.filter((product) => {
@@ -240,7 +224,7 @@ export default function TiendaPage() {
                   <AlertCircle className="h-10 w-10 text-red-500" />
                   <p className="text-red-400 text-lg">{error}</p>
                   <Button
-                    onClick={loadProducts}
+                    onClick={() => window.location.reload()}
                     className="bg-primary text-black hover:bg-primary/90"
                   >
                     Reintentar
