@@ -8,7 +8,7 @@ import useSWR from "swr"
 import { fetcher } from "@/lib/api-client"
 
 export default function AdminOfertasPage() {
-  const { data: apiProducts = [] } = useSWR("/api/products", fetcher)
+  const { data: apiProducts = [] } = useSWR("/api/admin/products", fetcher)
   
   const products = useMemo(() => {
     return apiProducts.map((p: any) => ({

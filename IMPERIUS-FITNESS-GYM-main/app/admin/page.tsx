@@ -7,9 +7,9 @@ import useSWR from "swr"
 import { fetcher } from "@/lib/api-client"
 
 export default function AdminDashboard() {
-  const { data: users = [], isLoading: loadingUsers } = useSWR("/api/admin/users", fetcher)
-  const { data: products = [], isLoading: loadingProducts } = useSWR("/api/products", fetcher)
-  const { data: purchases = [], isLoading: loadingPurchases } = useSWR("/api/admin/purchases", fetcher)
+  const { data: users = [], isLoading: loadingUsers } = useSWR<any[]>("/api/admin/users", fetcher)
+  const { data: products = [], isLoading: loadingProducts } = useSWR<any[]>("/api/admin/products", fetcher)
+  const { data: purchases = [], isLoading: loadingPurchases } = useSWR<any[]>("/api/admin/purchases", fetcher)
 
   const loading = loadingUsers || loadingProducts || loadingPurchases
   const stats = {

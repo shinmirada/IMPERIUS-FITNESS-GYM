@@ -226,6 +226,7 @@ export const adminUsersApi = {
 
 /* ─── Admin Products API ────────────────────────────────────────────── */
 export const adminProductsApi = {
+  getAll: () => apiFetch<any[]>("/api/admin/products"),
   create: (data: any) =>
     apiFetch<any>("/api/products", { method: "POST", body: JSON.stringify(data) }),
   update: (id: string, data: any) =>

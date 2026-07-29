@@ -20,7 +20,7 @@ import { fetcher } from "@/lib/api-client"
 import { ProductFormDialog } from "@/components/dialogo-producto"
 
 export default function AdminProductos() {
-  const { data: products = [], isLoading: loading } = useSWR("/api/products", fetcher)
+  const { data: products = [], isLoading: loading } = useSWR<any[]>("/api/admin/products", fetcher)
   
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null)
@@ -30,7 +30,7 @@ export default function AdminProductos() {
     if (!confirm("¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.")) return
     try {
       await adminProductsApi.delete(id)
-      mutate("/api/products")
+      mutate("/api/admin/products")
       toast({ title: "Producto eliminado", description: "El producto ha sido borrado correctamente." })
     } catch (error) {
       toast({ title: "Error", description: "No se pudo eliminar el producto.", variant: "destructive" })

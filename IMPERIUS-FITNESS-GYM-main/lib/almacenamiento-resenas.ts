@@ -90,6 +90,11 @@ export function obtenerResenasPorProducto(_productoId: string): Resena[] { retur
 export function calcularCalificacionPromedio(_productoId: string) {
   return { promedio: 0, total: 0, distribucion: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 } }
 }
+export function agregarResena(_data: any) {}
+export function editarResena(_id: string, _comentario: string, _calificacion: number) {}
+export function eliminarResena(_id: string) {}
+export function agregarRespuesta(_id: string, _data: any) {}
+
 
 /* ─── Helpers ─────────────────────────────────────────────────────── */
 function mapApiReview(r: any): Resena {

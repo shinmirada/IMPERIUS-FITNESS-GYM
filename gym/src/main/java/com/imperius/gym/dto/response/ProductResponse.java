@@ -18,6 +18,7 @@ public class ProductResponse {
     private String description;
     private List<String> features;
     private boolean bestseller;
+    private boolean active;
     private OfferResponse activeOffer; // null si no hay oferta activa
     private Double averageRating;
     private Long reviewCount;

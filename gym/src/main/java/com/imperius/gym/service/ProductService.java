@@ -37,6 +37,12 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
+    public List<ProductResponse> getAllAdminProducts() {
+        return productRepository.findAll()
+                .stream().map(this::toResponse).collect(Collectors.toList());
+    }
+
+    @Transactional(readOnly = true)
     public List<ProductResponse> getFeaturedProducts() {
         return productRepository.findByBestsellerTrueAndActiveTrue()
                 .stream().map(this::toResponse).collect(Collectors.toList());
@@ -124,6 +130,7 @@ public class ProductService {
                 .description(p.getDescription())
                 .features(features)
                 .bestseller(p.isBestseller())
+                .active(p.isActive())
                 .activeOffer(offerResp)
                 .averageRating(avg != null ? Math.round(avg * 10.0) / 10.0 : 0.0)
                 .reviewCount(count != null ? count : 0L)
