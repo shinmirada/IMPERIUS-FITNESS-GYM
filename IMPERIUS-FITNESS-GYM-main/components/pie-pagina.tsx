@@ -287,7 +287,7 @@ export function Footer() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12">
             {/* Brand */}
             <div className="text-center md:text-left flex flex-col items-center md:items-start">
-              <div className="font-bebas text-4xl text-primary mb-4 tracking-wider">
+              <div className="font-bebas text-3xl md:text-4xl text-primary mb-4 tracking-wider break-words w-full">
                 GYM IMPERIOUS FITNESS
               </div>
               <p className="text-gray-300 mb-6 leading-relaxed max-w-sm">

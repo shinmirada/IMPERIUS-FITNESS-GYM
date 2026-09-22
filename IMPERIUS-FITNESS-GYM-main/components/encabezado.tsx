@@ -97,16 +97,17 @@ export function Header() {
             {/* Logo - Ahora hace click al menú principal */}
             <button
               onClick={goToMainMenu}
-              className="flex items-center gap-2 md:gap-3 flex-shrink min-w-0 hover:opacity-80 transition-opacity"
+              className="flex items-center gap-2 md:gap-3 flex-shrink-0 hover:opacity-80 transition-opacity"
             >
               <Image
                 src="/imperius-logo.png"
                 alt="Imperius Fitness Gym"
                 width={50}
                 height={50}
-                className="object-contain w-8 h-8 md:w-[50px] md:h-[50px] flex-shrink-0"
+                className="object-contain w-9 h-9 md:w-[50px] md:h-[50px] flex-shrink-0"
               />
-              <div className="text-lg sm:text-xl md:text-2xl font-bebas text-primary tracking-wider truncate">
+              {/* Texto visible desde pantallas medianas en adelante */}
+              <div className="hidden sm:block text-xl md:text-2xl font-bebas text-primary tracking-wider">
                 GYM IMPERIUS FITNESS
               </div>
             </button>
