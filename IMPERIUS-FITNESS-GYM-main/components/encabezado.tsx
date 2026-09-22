@@ -193,10 +193,14 @@ export function Header() {
             </nav>
 
             {/* Botones de acción */}
-            <div className="hidden md:flex items-center gap-2 flex-shrink-0">
-              <Notificaciones />
-              <WishlistDrawer />
+            <div className="flex items-center gap-2 flex-shrink-0">
+              <div className="hidden sm:flex items-center gap-2">
+                <Notificaciones />
+                <WishlistDrawer />
+              </div>
               <CartDrawer />
+              
+              <div className="hidden md:flex items-center gap-2">
               {isAuthenticated ? (
                 <div className="flex items-center gap-1.5">
                   {user?.role === "ADMIN" && (
@@ -247,6 +251,7 @@ export function Header() {
                   </Button>
                 </div>
               )}
+              </div>
             </div>
 
             {/* Botón menú móvil */}
