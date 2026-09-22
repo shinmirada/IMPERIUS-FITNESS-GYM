@@ -70,7 +70,7 @@ export function QuienesSomosSection() {
           </div>
 
           {/* Contenido */}
-          <div className="space-y-4 md:space-y-5">
+          <div className="space-y-4 md:space-y-5 text-center md:text-left flex flex-col items-center md:items-start">
             <h3 className="font-bebas text-3xl md:text-4xl text-white drop-shadow-2xl">
               IMPERIOUS{" "}
               <span className="text-yellow-500 drop-shadow-2xl">
@@ -84,12 +84,12 @@ export function QuienesSomosSection() {
               profesionales certificados está comprometido con tu éxito.
             </p>
 
-            <div className="grid grid-cols-2 gap-4 pt-2">
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur-sm border border-gray-700/50">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 w-full">
+              <div className="flex items-center justify-center md:justify-start gap-3 p-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur-sm border border-gray-700/50">
                 <div className="bg-yellow-500/20 p-2 rounded-lg">
                   <Users className="h-5 w-5 text-yellow-500" />
                 </div>
-                <div>
+                <div className="text-left">
                   <div className="font-bebas text-xl text-yellow-500">
                     200+
                   </div>
@@ -97,11 +97,11 @@ export function QuienesSomosSection() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur-sm border border-gray-700/50">
+              <div className="flex items-center justify-center md:justify-start gap-3 p-4 rounded-xl bg-[#1a1a1a]/80 backdrop-blur-sm border border-gray-700/50">
                 <div className="bg-yellow-500/20 p-2 rounded-lg">
                   <Award className="h-5 w-5 text-yellow-500" />
                 </div>
-                <div>
+                <div className="text-left">
                   <div className="font-bebas text-xl text-yellow-500">3+</div>
                   <div className="text-xs text-gray-300">Entrenadores Pro</div>
                 </div>
@@ -113,7 +113,7 @@ export function QuienesSomosSection() {
         {/* Misión y Visión */}
         <div className="grid md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-14">
           {/* Misión */}
-          <div className="rounded-2xl p-6 md:p-7 border border-yellow-500/30 bg-[#1a1a1a]/80 backdrop-blur-sm shadow-2xl hover:shadow-yellow-500/10 transition-all duration-300">
+          <div className="rounded-2xl p-6 md:p-7 border border-yellow-500/30 bg-[#1a1a1a]/80 backdrop-blur-sm shadow-2xl hover:shadow-yellow-500/10 transition-all duration-300 flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-3 mb-4 md:mb-5">
               <div className="bg-gradient-to-r from-yellow-500 to-yellow-600 p-2.5 md:p-3 rounded-xl shadow-lg">
                 <Target className="h-6 w-6 text-black" />
@@ -133,7 +133,7 @@ export function QuienesSomosSection() {
           </div>
 
           {/* Visión */}
-          <div className="rounded-2xl p-6 md:p-7 border border-yellow-500/30 bg-[#1a1a1a]/80 backdrop-blur-sm shadow-2xl hover:shadow-yellow-500/10 transition-all duration-300">
+          <div className="rounded-2xl p-6 md:p-7 border border-yellow-500/30 bg-[#1a1a1a]/80 backdrop-blur-sm shadow-2xl hover:shadow-yellow-500/10 transition-all duration-300 flex flex-col items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-3 mb-4 md:mb-5">
               <div className="bg-gradient-to-r from-yellow-500 to-yellow-600 p-2.5 md:p-3 rounded-xl shadow-lg">
                 <Eye className="h-6 w-6 text-black" />

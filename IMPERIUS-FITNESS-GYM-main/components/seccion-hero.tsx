@@ -77,9 +77,9 @@ export function HeroSection() {
             flex items-center
           "
         >
-          <div className="max-w-3xl">
+          <div className="max-w-3xl flex flex-col items-center md:items-start text-center md:text-left">
             {/* Línea decorativa */}
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex items-center gap-3 mb-5 justify-center md:justify-start w-full">
               <div className="h-1 w-16 bg-gradient-to-r from-yellow-500 to-yellow-600" />
               <div className="h-0.5 w-8 bg-yellow-500/60" />
             </div>
@@ -98,11 +98,11 @@ export function HeroSection() {
             </p>
 
             {/* Botones */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-14">
+            <div className="flex flex-col sm:flex-row gap-4 mb-14 w-full justify-center md:justify-start">
               <Button
                 onClick={handleComienzaHoy}
                 size="lg"
-                className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black hover:from-yellow-400 hover:to-yellow-500 text-base md:text-lg font-bold h-12 md:h-14 px-7 md:px-8 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-yellow-400"
+                className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black hover:from-yellow-400 hover:to-yellow-500 text-base md:text-lg font-bold h-12 md:h-14 px-7 md:px-8 shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 border border-yellow-400 w-full sm:w-auto"
               >
                 Comienza Hoy
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -112,7 +112,7 @@ export function HeroSection() {
                 size="lg"
                 variant="outline"
                 onClick={handleVerInstalaciones}
-                className="border-2 border-gray-500 text-white hover:bg-gray-900/60 hover:border-yellow-500/50 text-base md:text-lg font-bold h-12 md:h-14 px-7 md:px-8 bg-gray-900/30 backdrop-blur-sm hover:scale-105 transition-all duration-300"
+                className="border-2 border-gray-500 text-white hover:bg-gray-900/60 hover:border-yellow-500/50 text-base md:text-lg font-bold h-12 md:h-14 px-7 md:px-8 bg-gray-900/30 backdrop-blur-sm hover:scale-105 transition-all duration-300 w-full sm:w-auto"
               >
                 <Dumbbell className="mr-2 h-5 w-5" />
                 Ver Instalaciones

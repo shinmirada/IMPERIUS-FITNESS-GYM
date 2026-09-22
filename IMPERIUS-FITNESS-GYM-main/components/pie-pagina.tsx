@@ -284,17 +284,17 @@ export function Footer() {
         <div className="pointer-events-none absolute -top-24 left-0 right-0 h-24 section-fade-light-to-dark" />
 
         <div className="container mx-auto px-4 py-16 relative z-10">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12 mb-12">
             {/* Brand */}
-            <div>
+            <div className="text-center md:text-left flex flex-col items-center md:items-start">
               <div className="font-bebas text-4xl text-primary mb-4 tracking-wider">
                 GYM IMPERIOUS FITNESS
               </div>
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              <p className="text-gray-300 mb-6 leading-relaxed max-w-sm">
                 Transforma tu cuerpo y mente. Síguenos en redes y únete al mejor
                 gimnasio de la ciudad.
               </p>
-              <div className="flex gap-4">
+              <div className="flex justify-center md:justify-start gap-4 w-full">
                 <a
                   href="https://www.instagram.com/imperius.gym/"
                   target="_blank"
@@ -315,7 +315,7 @@ export function Footer() {
             </div>
 
             {/* Quick Links */}
-            <div>
+            <div className="text-center md:text-left">
               <h3 className="font-bebas text-2xl text-white mb-4">
                 Enlaces Rápidos
               </h3>
@@ -323,7 +323,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="#inicio"
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors inline-block"
                   >
                     Inicio
                   </Link>
@@ -331,7 +331,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="#membresias"
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors inline-block"
                   >
                     Membresías
                   </Link>
@@ -339,7 +339,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="#tienda"
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors inline-block"
                   >
                     Tienda
                   </Link>
@@ -347,7 +347,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="#instalaciones"
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors inline-block"
                   >
                     Instalaciones
                   </Link>
@@ -355,7 +355,7 @@ export function Footer() {
                 <li>
                   <button
                     onClick={() => setShowMissionModal(true)}
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors inline-block"
                   >
                     Misión y Visión
                   </button>
@@ -364,7 +364,7 @@ export function Footer() {
             </div>
 
             {/* Services */}
-            <div>
+            <div className="text-center md:text-left">
               <h3 className="font-bebas text-2xl text-white mb-4">Servicios</h3>
               <ul className="space-y-3">
                 <li className="text-gray-300">Entrenamiento Personalizado</li>
@@ -375,25 +375,25 @@ export function Footer() {
             </div>
 
             {/* Contact */}
-            <div>
+            <div className="text-center md:text-left flex flex-col items-center md:items-start">
               <h3 className="font-bebas text-2xl text-white mb-4">Contacto</h3>
               <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                <li className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-3">
+                  <MapPin className="h-5 w-5 text-primary flex-shrink-0 md:mt-0.5" />
                   <a
                     href="https://maps.app.goo.gl/Ga6MAsfbp8PR4vVS9"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-300 hover:text-primary transition-colors"
+                    className="text-gray-300 hover:text-primary transition-colors text-center md:text-left"
                   >
                     Calle 50 # 39 - 06
                     <br />
                     Villa Alejandra Manzana 1 # 10
                   </a>
                 </li>
-                <li className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                  <span className="text-gray-300">
+                <li className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-3">
+                  <Clock className="h-5 w-5 text-primary flex-shrink-0 md:mt-0.5" />
+                  <span className="text-gray-300 text-center md:text-left">
                     Entresemana
                     <br />
                     5:00 AM - 9:00 PM
@@ -403,7 +403,7 @@ export function Footer() {
                     8:00 AM - 3:00 PM
                   </span>
                 </li>
-                <li className="flex items-center gap-3">
+                <li className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-3">
                   <WhatsAppIcon className="h-5 w-5 text-primary flex-shrink-0" />
                   <a
                     href="https://wa.me/573013770036?text=Hola,%20estoy%20interesado%20en%20sus%20servicios"
@@ -420,13 +420,13 @@ export function Footer() {
 
           {/* Bottom Bar */}
           <div className="pt-8 border-t border-yellow-600/30">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-4">
               {/* Copyright */}
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-sm text-center md:text-left">
                 © 2025 GYM IMPERIOUS FITNESS. Todos los derechos reservados.
               </p>
               {/* Enlaces legales */}
-              <div className="flex gap-6 text-sm">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 text-sm text-center">
                 <button
                   onClick={() => setShowTermsModal(true)}
                   className="text-gray-400 hover:text-primary transition-colors"
