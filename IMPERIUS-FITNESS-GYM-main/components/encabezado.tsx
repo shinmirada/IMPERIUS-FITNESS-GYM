@@ -92,12 +92,12 @@ export function Header() {
     <>
       {/* Mejoras en el header para gradientes sutiles */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/95 to-black/80 backdrop-blur-sm border-b border-yellow-600/30 shadow-xl">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-3 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo - Ahora hace click al menú principal */}
             <button
               onClick={goToMainMenu}
-              className="flex items-center gap-2 md:gap-3 flex-shrink-0 hover:opacity-80 transition-opacity"
+              className="flex items-center gap-2 md:gap-3 flex-shrink-0 hover:opacity-80 transition-opacity min-w-0"
             >
               <Image
                 src="/imperius-logo.png"
@@ -106,8 +106,11 @@ export function Header() {
                 height={50}
                 className="object-contain w-9 h-9 md:w-[50px] md:h-[50px] flex-shrink-0"
               />
-              {/* Texto visible desde pantallas medianas en adelante */}
-              <div className="hidden sm:block text-xl md:text-2xl font-bebas text-primary tracking-wider">
+              {/* Texto con clamp(): se adapta solo a cualquier tamaño de pantalla */}
+              <div
+                className="font-bebas text-primary tracking-normal md:tracking-wider whitespace-nowrap"
+                style={{ fontSize: "clamp(0.8rem, 3.5vw, 1.5rem)" }}
+              >
                 GYM IMPERIUS FITNESS
               </div>
             </button>
